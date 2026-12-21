@@ -231,54 +231,6 @@ export const safariLandingPages: SeoLandingPage[] = [
     ],
   },
   {
-    path: 'kenya-safaris/by-duration',
-    kind: 'safari',
-    label: 'Kenya Safaris by Duration',
-    title: 'Kenya Safaris by Duration | Frenzy Adventures',
-    description: 'Compare Kenya safari packages by trip length, from short wildlife breaks to longer multi-park journeys.',
-    primaryKeyword: 'Kenya safaris by duration',
-    secondaryKeywords: ['short Kenya safaris', 'multi-day Kenya safaris', 'Kenya safari itineraries'],
-    introduction: 'The right trip length depends on where you want to go and how much time you want to spend travelling between parks. Explore the current safari listings by duration and check each itinerary for the day-by-day route.',
-    sections: [
-      { heading: 'Short safaris: 1–3 days', text: 'Short trips can work well for a focused park visit or a safari from the coast. Review transfer times alongside the game-drive schedule when comparing itineraries.' },
-      { heading: 'Multi-day journeys: 4–7 days', text: 'With several days, you can compare routes that visit more than one park. Check the listed overnight stops and travel time between destinations.' },
-      { heading: 'Extended journeys: 8 days or more', text: 'Longer trips can combine several regions or add time at the coast. Confirm the full route, accommodation, and inclusions for your dates before booking.' },
-    ],
-    showPackages: false,
-    relatedLinks: [
-      { label: 'Browse 1–3 day safaris', href: '/safaris/?durationMin=1&durationMax=3' },
-      { label: 'Browse 4–7 day safaris', href: '/safaris/?durationMin=4&durationMax=7' },
-      { label: 'Browse safaris of 8+ days', href: '/safaris/?durationMin=8' },
-    ],
-    detailSections: [
-      { heading: 'Compare the itinerary, not only the number of days', paragraphs: ['Package durations do not tell the whole story. Check the start and end points, included transfers, time in each park, and whether the listed days include arrival or departure travel.', 'Published itineraries and availability can change. Ask us to confirm the route and current details for your travel dates.'] },
-    ],
-  },
-  {
-    path: 'kenya-safaris/starting-ending-points',
-    kind: 'safari',
-    label: 'Kenya Safaris by Starting or Ending Point',
-    title: 'Kenya Safaris by Starting or Ending Point | Frenzy Adventures',
-    description: 'Find Kenya safari packages that match your Nairobi or coast departure plans, and verify exact pickup and return arrangements.',
-    primaryKeyword: 'Kenya safari starting and ending points',
-    secondaryKeywords: ['Nairobi safari departure', 'Mombasa safari departure', 'Diani safari departure'],
-    introduction: 'A safari may start or finish in Nairobi, Mombasa, Diani, or another point specified in its itinerary. Search the published listings by location, then confirm the exact pickup, drop-off, and transfer arrangements for your trip.',
-    sections: [
-      { heading: 'Starting from Nairobi', text: 'Browse packages mentioning Nairobi and check the itinerary for the pickup point, park route, and final drop-off.' },
-      { heading: 'Starting from the coast', text: 'Some listed safaris depart from Mombasa or Diani. Confirm whether your accommodation is included in the pickup area and how the trip returns.' },
-    ],
-    showPackages: false,
-    relatedLinks: [
-      { label: 'Search safaris mentioning Nairobi', href: '/safaris/?q=Nairobi' },
-      { label: 'Search safaris mentioning Mombasa', href: '/safaris/?q=Mombasa' },
-      { label: 'Search safaris mentioning Diani', href: '/safaris/?q=Diani' },
-      { label: 'Browse all Kenya safaris', href: '/safaris/' },
-    ],
-    detailSections: [
-      { heading: 'Confirm both ends of your route', paragraphs: ['Search results may mention a location in a safari title, destination, or itinerary as well as a pickup point. Open the package details and ask us to confirm the actual start and end locations before you book.'] },
-    ],
-  },
-  {
     path: 'kenya-safaris/diani-beach-extension',
     kind: 'safari',
     label: 'Diani Beach Safari Holiday Extensions',
@@ -1105,7 +1057,6 @@ const destinationEnrichmentBySlug: Record<string, SeoPageEnrichment> = {
         ],
         inlineLinks: [
           { text: 'hot-air balloon rides', href: '/experiences/hot-air-balloon-safaris/' },
-          { text: 'Nairobi', href: '/kenya-safaris/starting-ending-points/' },
         ],
       },
     ],
@@ -1157,7 +1108,6 @@ const destinationEnrichmentBySlug: Record<string, SeoPageEnrichment> = {
           'Frenzy Adventures listings include a three-day Amboseli safari from Nairobi and multi-park routes linking Amboseli with Tsavo. Open each package page for its daily plan, accommodation, and inclusions.',
           'Amboseli is part of the UNESCO-MAB Biosphere Reserve programme, designated in 1991. The reserve supports biodiversity and local community participation. Confirm your pickup point, drive times, accommodation, and activity arrangements before booking.',
         ],
-        inlineLinks: [{ text: 'Nairobi', href: '/kenya-safaris/starting-ending-points/' }],
         highlightedPhrases: [
           'three-day Amboseli safari',
           'Nairobi',
@@ -1361,7 +1311,6 @@ const destinationEnrichmentBySlug: Record<string, SeoPageEnrichment> = {
           'Situated approximately an hour and a half’s drive north of Nairobi, Lake Naivasha beckons with its tranquil freshwater lake. The lake is renowned for its distinctive yellow-barked acacia trees and is a haven for diverse wildlife, including a thriving population of hippopotamuses.',
           'Lake Naivasha hosts more than 400 bird species, including pelicans, flamingos, herons, egrets, and kingfishers. Its verdant fringes, adorned with lush flora, provide habitat and grazing grounds for giraffes, zebras, buffaloes, antelopes, warthogs, and monkeys.',
         ],
-        inlineLinks: [{ text: 'Nairobi', href: '/kenya-safaris/starting-ending-points/' }],
         highlightedPhrases: [
           'Nairobi',
           'freshwater lake',
@@ -1836,8 +1785,8 @@ export const siteNavigationMenus = [
     introLink: { label: 'Ask our safari team', href: '/#contact' },
     links: [
       { label: 'All Kenya Safaris', href: '/safaris/' },
-      { label: 'Kenya Safaris By Duration', href: '/kenya-safaris/by-duration/' },
-      { label: 'Kenya Safaris By Starting/Ending Point', href: '/kenya-safaris/starting-ending-points/' },
+      { label: 'Kenya Safaris By Duration', href: '/safaris/' },
+      { label: 'Kenya Safaris By Starting/Ending Point', href: '/safaris/' },
       { label: 'Masai Mara Safari Packages And Holidays', href: '/destinations/maasai-mara/' },
       { label: 'Amboseli Kenya Safaris', href: '/destinations/amboseli/' },
       { label: 'Kenya Fly In Safaris', href: '/safaris/?category=Air%20safari' },

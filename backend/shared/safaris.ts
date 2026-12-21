@@ -2071,14 +2071,159 @@ const safariSeeds: SafariSeedSource[] = [
   sourceSafari({
     slug: '3-day-samburu-shaba-buffalo-springs-safari',
     title: '3-Day Samburu, Shaba & Buffalo Springs Safari',
-    days: '3 days',
+    days: '3 days / 2 nights',
     place: 'Samburu, Shaba & Buffalo Springs',
     image: `${media}/2026/05/Jambo-Kenya-Safari-Ultimate-Wildlife-Safari-Adventure-650x450.webp`,
     imageAlt: 'A safari vehicle out exploring Kenya',
     category: 'Road safari',
     startingPoint: 'Nairobi',
+    price: 'From $415 per person',
+    route: 'Nairobi to Nairobi',
+    vehicle: 'Private customized 4×4 pop-up-roof Land Cruiser Jeep',
     summary:
-      'A three-day Nairobi road safari through Samburu Game Reserve, Shaba and Buffalo Springs, with game drives across the northern reserves.',
+      'Explore Samburu, Shaba and Buffalo Springs on a private three-day safari from Nairobi. Discover Northern Kenya’s rugged landscapes and look for Grevy’s zebra, gerenuk, Somali ostrich, elephants and big cats. Travel in a customized 4×4 pop-up-roof Land Cruiser with a safari driver-guide; accommodation, meals, game drives and park entrance fees are listed as included.',
+    detailSections: [
+      {
+        heading: 'Safari overview',
+        paragraphs: [
+          'Your private safari begins and ends in Nairobi, with collection from your hotel, residence, or airport. Travel north into a remarkable region known for rugged scenery, diverse ecosystems, and distinctive wildlife.',
+          'The route explores Samburu National Reserve, Shaba National Reserve, and Buffalo Springs National Reserve. Accommodation, meals, park entrance fees, and game drives are listed as included; confirm the details for your dates with the safari operations team.',
+        ],
+      },
+      {
+        heading: 'Explore the three reserves',
+        paragraphs: [
+          'Samburu National Reserve is known for distinctive northern Kenya wildlife, including elephants, big cats, Grevy’s zebra, and other regional species.',
+          'Shaba National Reserve offers dramatic scenery with varied terrain, lush vegetation, and ancient lava formations.',
+          'Buffalo Springs National Reserve adds another distinctive wildlife area, with varied landscapes and opportunities to look for northern Kenya species.',
+        ],
+      },
+      {
+        heading: 'Northern Kenya landscapes and culture',
+        paragraphs: [
+          'The journey offers opportunities to appreciate views of Mount Kenya and learn about the culture and traditions of the Samburu community. Confirm any cultural activities and arrangements before booking.',
+        ],
+      },
+      {
+        heading: 'Itinerary planning note',
+        paragraphs: [
+          'The supplied itinerary does not specify exact departure times, distances, meal arrangements, or the precise allocation of visits between Samburu, Shaba, and Buffalo Springs. Confirm these details with the safari operations team before publication.',
+        ],
+      },
+    ],
+    highlights: [
+      'Explore Samburu National Reserve and its distinctive wildlife.',
+      'Visit the neighbouring Shaba and Buffalo Springs reserves.',
+      'Look out for Grevy’s zebra, gerenuk, and Somali ostrich.',
+      'Search for elephants, big cats, and other wildlife during game drives.',
+      'Enjoy scenic views of Mount Kenya and the surrounding landscapes.',
+      'Learn about the cultural heritage of the Samburu people; confirm activity arrangements.',
+      'Travel in a private 4×4 pop-top Land Cruiser with an experienced safari guide.',
+      'Choose from available Economy, Comfort, and Luxury accommodation options.',
+    ],
+    activities: [
+      'Game drives in the Samburu region; confirm the daily reserve schedule.',
+      'Samburu cultural experience, subject to availability and confirmation.',
+    ],
+    accommodationOptions: [
+      {
+        level: 'Luxury',
+        properties: [
+          { area: 'Samburu region', name: 'Samburu Game Lodge' },
+          { area: 'Samburu region', name: 'Samburu Simba Lodge' },
+          { area: 'Samburu region', name: 'Sarova Shaba Game Lodge' },
+          { area: 'Samburu region', name: 'Ashnil Samburu Camp' },
+        ],
+      },
+      {
+        level: 'Comfort',
+        properties: [{ area: 'Samburu region', name: 'Samburu Sopa Lodge' }],
+      },
+      {
+        level: 'Economy',
+        properties: [{ area: 'Samburu region', name: 'Samburu Sopa Lodge' }],
+      },
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: 'Nairobi – Samburu Region',
+        description:
+          'Begin with collection from your Nairobi hotel, residence, or airport. Travel north as the scenery changes from the city to the landscapes of Northern Kenya. On arrival, begin exploring the reserves and enjoy opportunities for wildlife viewing.',
+        accommodation: 'Your selected safari lodge or tented camp.',
+      },
+      {
+        day: 2,
+        title: 'Full-Day Wildlife Exploration in Samburu',
+        description:
+          'Spend the day exploring Samburu and its surrounding wildlife areas on game drives. Look out for elephants, big cats, Grevy’s zebra, gerenuk, Somali ostrich, and other species. Take in the region’s distinctive landscapes and learn about Samburu culture; confirm any cultural visit arrangements.',
+        accommodation: 'Your selected safari lodge or tented camp.',
+      },
+      {
+        day: 3,
+        title: 'Morning Game Drive – Return to Nairobi',
+        description:
+          'Enjoy a morning game drive and a final opportunity to explore the region. Then travel back to Nairobi, where your driver-guide will drop you at your hotel, residence, or airport.',
+      },
+    ],
+    pricingTiers: [],
+    pricingOptions: buildPricingOptions([
+      {
+        vehicle: 'Private 4×4 pop-top Land Cruiser Jeep',
+        accommodation: 'Economy',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [660, 680, 640] },
+          { travelers: 4, prices: [515, 535, 485] },
+          { travelers: 6, prices: [465, 485, 415] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Land Cruiser Jeep',
+        accommodation: 'Comfort',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [710, 720, 650] },
+          { travelers: 4, prices: [565, 580, 495] },
+          { travelers: 6, prices: [515, 525, 425] },
+        ],
+      },
+      {
+        vehicle: 'Private 4×4 pop-top Land Cruiser Jeep',
+        accommodation: 'Luxury',
+        seasons: ['High Season', 'Peak Season', 'Low Season'],
+        rates: [
+          { travelers: 2, prices: [785, 815, 660] },
+          { travelers: 4, prices: [640, 670, 505] },
+          { travelers: 6, prices: [590, 620, 435] },
+        ],
+      },
+    ]),
+    pricingLabel: 'Safari prices by season',
+    pricingNotes: [
+      'Supplied rates are in USD per person for a private safari. Group size and accommodation category determine the rate. Reconfirm current rates and availability before booking.',
+      'High Season: 3 January–31 March and 16 October–22 December. Peak Season: 1 July–15 October and 23 December–2 January. Low Season: 1 April–30 June.',
+      'High-season single-room supplements: Economy USD 80, Comfort USD 100, Luxury USD 142. Peak- and Low-season single-room supplements were not specified.',
+      'Children below 3 years: free. Children aged 3–12 years: 75% of the adult rate. The supplied child rates are listed for High and Low seasons; confirm the applicable child rate for Peak Season.',
+      'Peak-season festive and holiday supplements are listed as USD 30–50 depending on accommodation category. Exact amounts and applicable dates require confirmation.',
+    ],
+    inclusions: [
+      'Nairobi airport, hotel, or residence pick-up and drop-off transfers.',
+      'Private safari in a customized 4WD Toyota Land Cruiser Jeep.',
+      'Services of an experienced English-speaking safari driver-guide.',
+      'Accommodation at your selected safari lodge or tented camp.',
+      'Game drives.',
+      'Park entrance fees.',
+      'All meals during the safari.',
+      'Bottled drinking water in the safari vehicle.',
+      'Emergency medical evacuation and rescue insurance cover.',
+      'Government taxes and local levies.',
+    ],
+    exclusions: [
+      'Bottled drinks and soft drinks.',
+      'Personal expenses.',
+      'Tips and gratuities.',
+    ],
   }),
   sourceSafari({
     slug: '3-day-multi-lakes-safari',

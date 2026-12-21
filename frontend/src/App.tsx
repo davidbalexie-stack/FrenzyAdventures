@@ -1205,9 +1205,15 @@ function SafariNavigationMenu({ menuOpen, onNavigate }: { menuOpen: boolean; onN
                             className={`nav-primary-expandable${openSubmenu === submenu ? ' is-active' : ''}`}
                             key={`${link.label}-${link.href}`}
                           >
-                            <a href={link.href} onClick={closeMenu}>
+                            <button
+                              className="nav-primary-expandable-trigger"
+                              type="button"
+                              aria-expanded={openSubmenu === submenu}
+                              aria-controls={`nav-safari-submenu-panel-${submenu}`}
+                              onClick={() => setOpenSubmenu((current) => current === submenu ? null : submenu)}
+                            >
                               {link.label}<ArrowIcon />
-                            </a>
+                            </button>
                             <button
                               className="nav-submenu-toggle"
                               type="button"
@@ -3141,6 +3147,8 @@ function SafarisPage() {
           </div>
         </section>
 
+        <AboutSection />
+
         <section className="kenya-overview page-width" aria-labelledby="kenya-overview-title">
           <div className="kenya-overview-copy">
             <p className="eyebrow"><span className="eyebrow-line" /> Kenya tours and safaris</p>
@@ -3309,7 +3317,7 @@ function SafarisPage() {
           )}
 
           <div className="catalog-results" aria-live="polite">
-            <span>{loading || apiError ? '—' : `${total} ${total === 1 ? 'journey' : 'journeys'}`}</span>
+            <span>{loading || apiError ? '—' : `${total} ${total === 1 ? 'safari' : 'safaris'}`}</span>
             <span>Thoughtful trips, made for the way you travel</span>
           </div>
 
@@ -4156,6 +4164,12 @@ function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
   if (pathname === '/safaris/2-day-beach-to-tsavo-east-west') {
     return <RouteRedirect destination="/safaris/2-day-diani-tsavo-east-west" />
+  }
+  if (
+    pathname === '/kenya-safaris/by-duration'
+    || pathname === '/kenya-safaris/starting-ending-points'
+  ) {
+    return <RouteRedirect destination="/safaris/" />
   }
   if (pathname === '/about') return <AboutPage />
   if (pathname === '/safaris') return <SafarisPage />
