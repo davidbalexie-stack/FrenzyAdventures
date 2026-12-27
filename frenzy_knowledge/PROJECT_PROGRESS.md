@@ -23,6 +23,7 @@ Workspace preparation, source inventory, and raw content extraction are complete
 ## Files created or updated
 
 - `frenzy_knowledge/PROJECT_PROGRESS.md` — project status and handoff.
+- `frenzy_knowledge/.gitattributes` — prevents Git line-ending conversion of preserved raw OOXML parts.
 - `frenzy_knowledge/source_inventory/document_inventory.json` — source metadata, package counts, and fingerprint.
 - `frenzy_knowledge/validation/source_inventory_validation.md` — inventory validation results and caveats.
 - `frenzy_knowledge/extracted_data/ooxml/` — all 15 original DOCX package members, copied byte-for-byte.
@@ -49,6 +50,7 @@ Workspace preparation, source inventory, and raw content extraction are complete
 
 - The original Word document is read-only source material and has not been modified.
 - The raw source XML is the fidelity-preserving record; JSONL text and layout hints are supplemental representations.
+- Git text conversion is disabled for preserved raw OOXML parts so their byte content remains intact in repository checkouts.
 - Cached page-marker hints are not treated as authoritative page references.
 - Preserve source-specific records and historical prices as documented; label historical prices `Historical – Owner Update Required`.
 - Do not infer overnight accommodation assignments or merge package variations without source evidence.
