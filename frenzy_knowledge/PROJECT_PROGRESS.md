@@ -14,6 +14,7 @@ Workspace preparation, source inventory, and raw content extraction are complete
 
 - Resolve page references using a compatible renderer or another source-supported method.
 - Review the 14,593-character difference between document properties and extracted visible text.
+- Obtain owner approval before content categorization.
 - Organize extracted package, destination, accommodation, activity, transport, and coastal records.
 - Organize package, destination, accommodation, activity, transport, and coastal records.
 - Build relationship datasets.
@@ -84,7 +85,8 @@ Workspace preparation, source inventory, and raw content extraction are complete
 - Branch: `main`, tracking `origin/main`.
 - Worktree was clean before preparation changes.
 - Preparation commit: `35e4d58`; source-inventory commit: `3772674`.
-- Push to the confirmed `origin` remote failed because GitHub authentication is unavailable. The commits remain local on `main`.
+- Raw extraction commit: `b66d7d9`; raw OOXML line-ending preservation commit: `631cba6`.
+- The initial command-line push failed authentication; GitKraken push then succeeded. `main` is synchronized with the confirmed `origin` remote.
 
 ## Next action
 
