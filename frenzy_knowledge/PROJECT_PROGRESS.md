@@ -14,6 +14,7 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - **Package semantic review:** Added previously missed title candidates, preserved title fragments, checked route/duration text, and flagged conflicting cases without merging or correcting source records.
 - **Package semantic curation:** Created source-linked identity, title-fragment, and itinerary-ownership registers for all 72 title candidates, 16 fragments, and 48 itinerary-labeled paragraphs. Established 29 distinct source-supported identities; classified 31 relationships as confirmed from source evidence, 13 as provisional, and 4 as unresolved. Preserved all duplicate-title candidates, variations, and conflicts without merging or forcing ownership.
 - **Package catalogue reconstruction:** Reconstructed source-linked package records for all 29 identities, including itinerary passages, historical pricing evidence, inclusion/exclusion evidence, and completeness statuses. All 29 confirmed package itineraries have title-stated day-number coverage; 26 core package records are complete and 3 remain incomplete because at least one explicit inclusion/exclusion list is missing. Preserved 31 confirmed, 13 provisional, and 4 unresolved source itinerary relationships without promoting provisional passages.
+- **Destination and accommodation reconstruction:** Created source-linked catalogues for 132 destinations and 255 named accommodation candidates plus 8 general/category records; linked both registers to the 29 established package identities with explicit relationship classifications. Validated all saved citations and relationship-supporting evidence against the preserved extraction. No accommodation was assigned to a specific night.
 
 ## Pending stages
 
@@ -22,8 +23,9 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Obtain owner review/confirmation before resolving the two explicit title/itinerary conflicts or finalizing canonical package records.
 - Confirm package ownership only where source evidence establishes the relationship; keep other links unresolved.
 - Obtain owner review of the reconstructed package catalogue, including 29 historical price updates and 17 provisional/unresolved itinerary relationships.
-- Reconstruct destination, accommodation, activity, transport, and coastal catalogues in separately approved stages.
-- Build remaining relationship datasets and validate the full library.
+- Obtain owner review of the destination and accommodation catalogues, especially unresolved locations and low-confidence source-span mentions.
+- Reconstruct activities, transport, and coastal content in separately approved stages.
+- Build remaining relationship datasets and validate the full library after approved category stages.
 - Website integration remains out of scope until reconstruction and validation are complete.
 
 ## Files created or updated
@@ -70,6 +72,13 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - `frenzy_knowledge/packages/PACKAGE_COMPLETENESS_REGISTER.csv` — per-package completeness and missing-field statuses.
 - `frenzy_knowledge/packages/PACKAGE_RECONSTRUCTION_REPORT.md` — package reconstruction summary and decisions.
 - `frenzy_knowledge/packages/PACKAGE_RECONSTRUCTION_VALIDATION.md` — saved-file, source-reference, and count validation.
+- `frenzy_knowledge/destinations/DESTINATION_MASTER_CATALOGUE.json` — 132 source-supported destination records with source references and package links.
+- `frenzy_knowledge/accommodation/ACCOMMODATION_MASTER_CATALOGUE.json` — 255 named accommodation candidates and 8 general/category records with source references.
+- `frenzy_knowledge/relationships/DESTINATION_PACKAGE_RELATIONSHIPS.csv` — 192 package/destination relationships with selected supporting and related citations.
+- `frenzy_knowledge/relationships/ACCOMMODATION_PACKAGE_RELATIONSHIPS.csv` — 907 package/accommodation mentions with relationship evidence and confidence status.
+- `frenzy_knowledge/destinations/DESTINATION_CURATION_REPORT.md` — destination counts, source rules, and unresolved evidence.
+- `frenzy_knowledge/accommodation/ACCOMMODATION_CURATION_REPORT.md` — accommodation counts, relationship limits, and unresolved evidence.
+- `frenzy_knowledge/validation/DESTINATION_ACCOMMODATION_VALIDATION.md` — persisted-file, citation, duplication, and relationship validation.
 - Created the initial directories listed under [Initial library structure](#initial-library-structure).
 
 ## Initial library structure
@@ -102,6 +111,12 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Two explicit source conflicts remain unresolved; five related price-table links are not attributed to a confirmed package.
 - Package catalogue owner decisions remain: 29 historical price updates and 17 provisional/unresolved itinerary relationships. The 22 package-linked currency-table associations remain provisional (16) or ambiguous (6).
 - `PKG-011`, `PKG-028`, and `PKG-029` lack at least one explicit inclusion/exclusion list. General source claims are retained separately and are not promoted to package-specific checklist facts.
+- Destination and accommodation counts describe source-derived records, not owner approval or independently checked current travel facts. The 132 destinations have 97 source location excerpts and 35 with location unstated in the reviewed source evidence; primary destination names and IDs have zero exact normalized duplicates.
+- Accommodation has 255 named candidates (6 named in property headings, 125 source options, and 17 unverified mentions) plus 8 general/category records. 133 candidates have source co-mention location evidence and 122 have unresolved locations; primary names and IDs have zero exact normalized duplicates.
+- Destination relationships: 192 across 29/29 packages (103 explicit itinerary destination, 6 named destination option, 48 general geographic association, 8 unresolved, 27 mentioned but unconfirmed). Candidate-span-only relations remain not owner-confirmed.
+- Accommodation relationship mentions: 907 across 29/29 packages (835 mentioned but unconfirmed, 66 category/general options, 6 named accommodation options, 0 explicitly assigned properties, 0 unresolved classifications). Confirmed itinerary passages mention accommodation for 28 packages; 23 have a source-supported property option/category mention. No room/night assignment was made.
+- Package source spans alone do not establish accommodation ownership. Higher-confidence property/category relationships require supporting citations within a confirmed identity itinerary; alternatives remain options, not selected stays.
+- The destination/accommodation stage left all 46 package owner decisions unchanged (29 historical pricing updates and 17 provisional/unresolved itinerary relationships), including the missing package details for `PKG-011`, `PKG-028`, and `PKG-029`.
 - Preserve source-specific records and historical prices as documented; label historical prices `Historical – Owner Update Required`.
 - Do not infer overnight accommodation assignments or merge package variations without source evidence.
 
@@ -111,6 +126,9 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - The document properties report 1,122,323 characters with spaces, while extracted visible text contains 1,107,730 characters; the 14,593-character difference is unresolved.
 - Cached layout markers are insufficient for authoritative page mapping; no Word-compatible renderer is available in this environment.
 - No prior knowledge-library files were found in the repository during the initial search. This does not establish whether copies exist outside the repository.
+- Destination location evidence is unstated for 35 records; source location claims are not independently validated.
+- Accommodation location evidence is unresolved for 122 named candidates; cited co-mentions are not independently validated property locations.
+- One package has no accommodation mention in its confirmed itinerary passage; six have no confirmed-itinerary property option/category relationship. Source-span mentions remain unconfirmed rather than filling these gaps.
 
 ## Preparation validation counts
 
@@ -150,4 +168,4 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 
 ## Next action
 
-Stop for owner review of the reconstructed package catalogue. Do not begin destination, accommodation, activity, transport, coastal, or website integration work until separately approved. Keep the two explicit conflicts, the additional mismatched itinerary passages, and all provisional relationships unresolved unless further source evidence or owner direction resolves them.
+Stop for owner review of the reconstructed destination and accommodation catalogues and the remaining package decisions. Do not begin activities, transport, coastal reconstruction, or website integration until separately approved. Keep the two explicit package conflicts, additional mismatched itinerary passages, provisional relationships, and unresolved locations unaltered unless further source evidence or owner direction resolves them.
