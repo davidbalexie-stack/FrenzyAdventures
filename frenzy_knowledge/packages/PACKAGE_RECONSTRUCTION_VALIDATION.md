@@ -14,6 +14,7 @@
 - Inclusion/exclusion register: **462** records; **26/29** packages have explicit inclusion and exclusion list items. General marketing claims, optional extras, empty headings, and missing-section statuses use separate classifications.
 - Core completeness: **26 complete / 3 incomplete** under the documented rule (all title-stated itinerary days plus both explicit inclusion and exclusion lists).
 - Historical label checked verbatim: `Historical – Owner Update Required`.
+- Master catalogue paragraph citations: **2,942** reference instances resolve to the preserved extraction with matching source XML paths.
 - All itinerary, pricing-paragraph, pricing-table, and inclusion/exclusion source references resolve to the preserved source text/XML. Page hints remain unverified.
 - Night-specific accommodation assignments: **0**.
 
