@@ -1,0 +1,46 @@
+{
+  "source_file": "KENYA TOURS AND SAFARIS.docx",
+  "source_sha256": "26455449F510AD608AA3D720E57E2ABBABA7904DD4B98C20702E4EAB431DB97B",
+  "source_size_bytes": 831288,
+  "extraction_method": "Read-only OOXML extraction; raw package members preserved byte-for-byte; body paragraphs and tables serialized in document order.",
+  "source_document_pages_property": 736,
+  "source_document_characters_with_spaces_property": 1122323,
+  "source_table_elements": 68,
+  "source_paragraph_nodes": 16520,
+  "package_member_count": 15,
+  "extracted_package_member_count": 15,
+  "output_records_file": "source_blocks.jsonl",
+  "counts": {
+    "body_children": 15377,
+    "top_level_paragraphs": 15308,
+    "top_level_tables": 68,
+    "table_rows": 317,
+    "table_cells": 1212,
+    "paragraphs_extracted": 16520,
+    "visible_text_characters": 1107730,
+    "deleted_text_characters": 0,
+    "rendered_page_break_markers": 704,
+    "explicit_page_breaks": 0,
+    "section_properties": 1
+  },
+  "text_comparison": {
+    "document_property_characters_with_spaces": 1122323,
+    "extracted_visible_text_characters": 1107730,
+    "difference": 14593,
+    "status": "unresolved_metadata_or_extraction_count_discrepancy"
+  },
+  "page_references": {
+    "status": "partial_and_unverified",
+    "source_page_count_property": 736,
+    "cached_rendered_page_break_markers": 704,
+    "layout_page_hint_max": 705,
+    "explicit_page_breaks": 0,
+    "explanation": "Records retain marker ordinals and explicitly unverified layout page hints. Stored markers do not account for all pages implied by document properties and cannot establish authoritative page references. The source document remains unchanged."
+  },
+  "limitations": [
+    "Document has 736 pages in extended properties, but its cached layout contains fewer rendered-page-break markers. No Word-compatible renderer is available in this environment.",
+    "The provided parsed attachment shows 1 / 737; the pagination discrepancy remains unresolved.",
+    "The document property character count differs from extracted visible-text character count by 14,593; both counts are retained without reconciliation.",
+    "Raw OOXML is retained so original table structure, formatting, relationships, and text remain available even where the JSONL is a simplified representation."
+  ]
+}

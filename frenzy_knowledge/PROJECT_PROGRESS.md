@@ -2,17 +2,19 @@
 
 ## Status
 
-Workspace preparation and source inventory are complete. Full content extraction has not started and is awaiting owner approval.
+Workspace preparation, source inventory, and raw content extraction are complete. Content categorization and authoritative page mapping remain pending.
 
 ## Completed stages
 
 - **Workspace preparation:** Confirmed the repository root and source document are accessible, checked for recoverable knowledge files, created the initial library structure, and verified the directories were created.
 - **Source inventory:** Inspected the DOCX package read-only, recorded its metadata and SHA-256 fingerprint, counted the table elements, and saved an inventory and validation report.
+- **Raw content extraction:** Preserved all 15 DOCX package members byte-for-byte and wrote ordered paragraph/table records. Validation confirmed all 68 tables and all 16,520 paragraph nodes are represented.
 
 ## Pending stages
 
-- Owner approval to begin full content extraction.
-- Extract and preserve source content and references.
+- Resolve page references using a compatible renderer or another source-supported method.
+- Review the 14,593-character difference between document properties and extracted visible text.
+- Organize extracted package, destination, accommodation, activity, transport, and coastal records.
 - Organize package, destination, accommodation, activity, transport, and coastal records.
 - Build relationship datasets.
 - Validate the library and publish a validation report.
@@ -23,6 +25,10 @@ Workspace preparation and source inventory are complete. Full content extraction
 - `frenzy_knowledge/PROJECT_PROGRESS.md` — project status and handoff.
 - `frenzy_knowledge/source_inventory/document_inventory.json` — source metadata, package counts, and fingerprint.
 - `frenzy_knowledge/validation/source_inventory_validation.md` — inventory validation results and caveats.
+- `frenzy_knowledge/extracted_data/ooxml/` — all 15 original DOCX package members, copied byte-for-byte.
+- `frenzy_knowledge/extracted_data/source_blocks.jsonl` — ordered paragraphs, tables, rows, cells, and cached layout-marker hints.
+- `frenzy_knowledge/extracted_data/extraction_manifest.json` — extraction counts, source fingerprint, and limitations.
+- `frenzy_knowledge/validation/content_extraction_validation.md` — extraction validation results and unresolved discrepancies.
 - Created the initial directories listed under [Initial library structure](#initial-library-structure).
 
 ## Initial library structure
@@ -42,14 +48,16 @@ Workspace preparation and source inventory are complete. Full content extraction
 ## Important decisions
 
 - The original Word document is read-only source material and has not been modified.
-- No extraction or content normalization will begin until the owner approves the next stage.
+- The raw source XML is the fidelity-preserving record; JSONL text and layout hints are supplemental representations.
+- Cached page-marker hints are not treated as authoritative page references.
 - Preserve source-specific records and historical prices as documented; label historical prices `Historical – Owner Update Required`.
 - Do not infer overnight accommodation assignments or merge package variations without source evidence.
 
 ## Unresolved issues
 
 - The source document properties report 736 pages, but the supplied parsed attachment's pagination is labeled `1 / 737`. The discrepancy remains unresolved pending rendered-page validation.
-- The DOCX XML contains 68 table elements, matching the project instruction. Preservation of all table contents and structures remains to be validated during extraction.
+- The document properties report 1,122,323 characters with spaces, while extracted visible text contains 1,107,730 characters; the 14,593-character difference is unresolved.
+- Cached layout markers are insufficient for authoritative page mapping; no Word-compatible renderer is available in this environment.
 - No prior knowledge-library files were found in the repository during the initial search. This does not establish whether copies exist outside the repository.
 
 ## Preparation validation counts
@@ -61,17 +69,21 @@ Workspace preparation and source inventory are complete. Full content extraction
 - Paragraph nodes in `word/document.xml` (including table content): **16,520**.
 - Rendered-page-break markers / explicit page breaks: **704 / 0**.
 - Initial knowledge-library subdirectories created: **11**.
-- Inventory/validation files created: **2**; progress files: **1**.
-- Extracted records: **0** (extraction not started).
-- Original table-element count validated: **Yes**; rendered page count independently validated: **No**.
+- Extracted body records: **15,377**; paragraph nodes represented: **16,520**.
+- Tables/rows/cells represented: **68 / 317 / 1,212**.
+- Raw DOCX package members preserved byte-for-byte: **15/15**.
+- Extracted-data output files: **17**; validation reports: **2**; progress files: **1**.
+- Extracted visible text characters: **1,107,730**; difference from document property: **14,593**.
+- Table-element count validated: **Yes**; rendered page count independently validated: **No**.
 
 ## Repository backup status
 
 - Repository root: `C:\Users\ADMIN\Desktop\Frenzy Adventures`
 - Branch: `main`, tracking `origin/main`.
 - Worktree was clean before preparation changes.
-- No commit has been created; the requested approval gate applies before proceeding to extraction and its major-stage backup.
+- Preparation commit: `35e4d58`; source-inventory commit: `3772674`.
+- Push to the confirmed `origin` remote failed because GitHub authentication is unavailable. The commits remain local on `main`.
 
 ## Next action
 
-Wait for owner approval to begin full content extraction. Preserve source-specific page references and table structures; investigate the 736-versus-737 pagination discrepancy and verify all 68 tables during extraction.
+Next, obtain approval to categorize the extracted content and build package/destination/accommodation/activity/transport/coastal records. Before claiming authoritative page references, resolve the 736-versus-737 discrepancy with a rendered-page check. Do not begin website integration until the library is fully reconstructed and validated.
