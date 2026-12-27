@@ -1,0 +1,40 @@
+{
+  "status": "source_semantic_review_complete_with_unresolved_conflicts",
+  "package_title_candidates": 72,
+  "supplemental_title_fragments": 16,
+  "source_order_spans": 72,
+  "table_candidate_links": 68,
+  "currency_price_tables": 67,
+  "itinerary_labeled_paragraph_links": 48,
+  "semantic_review_status_counts": {
+    "source_route_terms_overlap_unconfirmed": 22,
+    "ambiguous_source_span": 25,
+    "title_only_no_itinerary_or_table_evidence": 14,
+    "unresolved_needs_owner_review": 1,
+    "source_order_and_price_context_candidate_not_owner_confirmed": 8,
+    "explicit_source_conflict_signal": 2
+  },
+  "itinerary_link_status_counts": {
+    "source_sequence_link_not_owner_confirmed": 47,
+    "unresolved_due_to_explicit_duration_conflict": 1
+  },
+  "explicit_source_conflict_candidate_ids": [
+    "package-title-04601",
+    "package-title-10441"
+  ],
+  "independently_confirmed_facts": 0,
+  "accommodation_night_assignments": 0,
+  "notes": [
+    "All candidate-title records remain separate; exact duplicate source titles were not merged.",
+    "Source-order and route-term overlap do not confirm package ownership.",
+    "Two explicit title/itinerary conflicts remain unresolved and are cited by source paragraph.",
+    "Cached page hints remain unverified."
+  ],
+  "table_link_status_counts": {
+    "source_price_section_evidence_candidate_needs_owner_review": 47,
+    "ambiguous_due_to_intervening_title_fragment": 15,
+    "unresolved_due_to_conflicting_title_itinerary_evidence": 5,
+    "same_span_only_not_price_association": 1
+  },
+  "conflicting_price_table_link_count": 5
+}

@@ -2,7 +2,7 @@
 
 ## Status
 
-Workspace preparation, source inventory, raw content extraction, candidate category indexing, and source-order relationship indexing are complete. Semantic relationship validation and authoritative page mapping remain pending.
+Workspace preparation, source inventory, raw content extraction, candidate category indexing, source-order relationship indexing, and package semantic review are complete. Owner resolution of source conflicts, final catalog curation, and authoritative page mapping remain pending.
 
 ## Completed stages
 
@@ -11,13 +11,14 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - **Raw content extraction:** Preserved all 15 DOCX package members byte-for-byte and wrote ordered paragraph/table records. Validation confirmed all 68 tables and all 16,520 paragraph nodes are represented.
 - **Candidate category indexing:** Created source-linked indexes for packages, destinations, accommodation, activities, transport, and coastal content. Validation confirmed all category references resolve to the preserved source records.
 - **Source-order relationship indexing:** Recorded candidate spans, table locations, and itinerary-labeled paragraphs without asserting package ownership or assigning accommodation to specific nights.
+- **Package semantic review:** Added previously missed title candidates, preserved title fragments, checked route/duration text, and flagged conflicting cases without merging or correcting source records.
 
 ## Pending stages
 
 - Resolve page references using a compatible renderer or another source-supported method.
 - Review the 14,593-character difference between document properties and extracted visible text.
-- Obtain owner approval before reviewing and refining the candidate indexes into curated records.
-- Review source-order links and confirm package ownership only where the document provides evidence beyond sequence.
+- Obtain owner approval before resolving source conflicts or curating canonical package records.
+- Confirm package ownership only where source evidence establishes the relationship; keep other links unresolved.
 - Organize package, destination, accommodation, activity, transport, and coastal records.
 - Build relationship datasets.
 - Validate the library and publish a validation report.
@@ -34,6 +35,8 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - `frenzy_knowledge/extracted_data/extraction_manifest.json` — extraction counts, source fingerprint, and limitations.
 - `frenzy_knowledge/validation/content_extraction_validation.md` — extraction validation results and unresolved discrepancies.
 - `frenzy_knowledge/packages/package_candidates.jsonl` — separate source title candidates; no package variants merged.
+- `frenzy_knowledge/packages/title_fragment_candidates.jsonl` — additional title/route fragments kept separate and unmerged.
+- `frenzy_knowledge/packages/package_semantic_review.jsonl` — per-candidate semantic evidence and review status.
 - `frenzy_knowledge/packages/package_source_mentions.jsonl` — package-related source mentions.
 - `frenzy_knowledge/packages/price_tables.jsonl` — preserved currency tables with historical labels and unresolved placeholders.
 - `frenzy_knowledge/destinations/destination_mentions.jsonl` — source-linked destination mentions.
@@ -49,6 +52,9 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - `frenzy_knowledge/relationships/itinerary_candidate_links.jsonl` — links to itinerary-labeled paragraphs within candidate spans.
 - `frenzy_knowledge/reports/source_relationship_report.md` — stage report and relationship limitations.
 - `frenzy_knowledge/validation/source_relationship_validation.md` — source-order link validation results.
+- `frenzy_knowledge/reports/package_semantic_review_manifest.json` — exact semantic review counts and conflict IDs.
+- `frenzy_knowledge/reports/package_semantic_review_report.md` — semantic review findings and unresolved issues.
+- `frenzy_knowledge/validation/package_semantic_review_validation.md` — semantic review validation results.
 - Created the initial directories listed under [Initial library structure](#initial-library-structure).
 
 ## Initial library structure
@@ -73,6 +79,7 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Cached page-marker hints are not treated as authoritative page references.
 - Category indexes are provisional source-term matches, not owner-approved catalogs; all records remain unverified source statements.
 - Candidate relationships record document order only and remain unconfirmed semantic associations.
+- Two explicit source conflicts remain unresolved; five related price-table links are not attributed to a confirmed package.
 - Preserve source-specific records and historical prices as documented; label historical prices `Historical – Owner Update Required`.
 - Do not infer overnight accommodation assignments or merge package variations without source evidence.
 
@@ -102,8 +109,11 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Price tables / retained source price values: **67 / 665**; dash placeholders: **26 in 9 tables**.
 - Destination/accommodation/activity/transport/coastal mention records: **3,224 / 4,503 / 1,272 / 1,385 / 533**.
 - Mention-type signals: **13,047 general / 1,065 option / 63 unresolved**; independently confirmed facts: **0**.
-- Candidate spans / source-table links / itinerary-labeled links: **59 / 68 / 48**.
+- Package-title candidates / title fragments: **72 / 16**.
+- Candidate spans / source-table links / itinerary-labeled links: **72 / 68 / 48**.
 - Tables in candidate spans: **68/68 exactly once**; semantic package ownership confirmed: **0**.
+- Semantic review statuses: **22 route-term overlaps unconfirmed / 25 ambiguous / 14 title-only / 8 price-context candidates / 2 explicit conflicts / 1 unresolved**.
+- Price-table link statuses: **47 price-section signals / 15 ambiguous / 5 conflict-unresolved / 1 non-currency table**.
 
 ## Repository backup status
 
