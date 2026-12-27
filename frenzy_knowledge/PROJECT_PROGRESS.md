@@ -2,7 +2,7 @@
 
 ## Status
 
-Workspace preparation, source inventory, raw content extraction, candidate category indexing, source-order relationship indexing, and package semantic review are complete. Owner resolution of source conflicts, final catalog curation, and authoritative page mapping remain pending.
+Workspace preparation, source inventory, raw content extraction, candidate category indexing, source-order relationship indexing, package semantic review, and package semantic curation are complete. Owner resolution of conflicts, final catalog curation, and authoritative page mapping remain pending.
 
 ## Completed stages
 
@@ -12,12 +12,13 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - **Candidate category indexing:** Created source-linked indexes for packages, destinations, accommodation, activities, transport, and coastal content. Validation confirmed all category references resolve to the preserved source records.
 - **Source-order relationship indexing:** Recorded candidate spans, table locations, and itinerary-labeled paragraphs without asserting package ownership or assigning accommodation to specific nights.
 - **Package semantic review:** Added previously missed title candidates, preserved title fragments, checked route/duration text, and flagged conflicting cases without merging or correcting source records.
+- **Package semantic curation:** Created source-linked identity, title-fragment, and itinerary-ownership registers for all 72 title candidates, 16 fragments, and 48 itinerary-labeled paragraphs. Established 29 distinct source-supported identities; classified 31 relationships as confirmed from source evidence, 13 as provisional, and 4 as unresolved. Preserved all duplicate-title candidates, variations, and conflicts without merging or forcing ownership.
 
 ## Pending stages
 
 - Resolve page references using a compatible renderer or another source-supported method.
 - Review the 14,593-character difference between document properties and extracted visible text.
-- Obtain owner approval before resolving source conflicts or curating canonical package records.
+- Obtain owner review/confirmation before resolving the two explicit title/itinerary conflicts or finalizing canonical package records.
 - Confirm package ownership only where source evidence establishes the relationship; keep other links unresolved.
 - Organize package, destination, accommodation, activity, transport, and coastal records.
 - Build relationship datasets.
@@ -55,6 +56,12 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - `frenzy_knowledge/reports/package_semantic_review_manifest.json` — exact semantic review counts and conflict IDs.
 - `frenzy_knowledge/reports/package_semantic_review_report.md` — semantic review findings and unresolved issues.
 - `frenzy_knowledge/validation/package_semantic_review_validation.md` — semantic review validation results.
+- `frenzy_knowledge/PACKAGE_IDENTITY_REGISTER.csv` — all 72 title candidates, with source-linked identity decisions, related evidence, and confidence/status.
+- `frenzy_knowledge/PACKAGE_TITLE_FRAGMENT_REGISTER.csv` — all 16 supplemental title/route fragments, classified without promoting them to identities.
+- `frenzy_knowledge/PACKAGE_ITINERARY_OWNERSHIP.csv` — all 48 source-linked itinerary relationships and their confirmed/provisional/unresolved classifications.
+- `frenzy_knowledge/PACKAGE_SEMANTIC_DECISIONS.md` — decision rules, identity/variation decisions, and individual conflict dispositions.
+- `frenzy_knowledge/PACKAGE_SEMANTIC_CURATION_REPORT.md` — stage findings and exact counts.
+- `frenzy_knowledge/PACKAGE_SEMANTIC_CURATION_VALIDATION.md` — persisted-file and source-reference validation.
 - Created the initial directories listed under [Initial library structure](#initial-library-structure).
 
 ## Initial library structure
@@ -79,6 +86,8 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Cached page-marker hints are not treated as authoritative page references.
 - Category indexes are provisional source-term matches, not owner-approved catalogs; all records remain unverified source statements.
 - Candidate relationships record document order only and remain unconfirmed semantic associations.
+- In the package curation registers, `confirmed_source_relationship` means supported by source text only; it is not owner confirmation or a claim of current availability.
+- Repeated exact-title headings and possible route/mode/duration variations remain separate records; matching titles alone do not prove duplicate package identity.
 - Two explicit source conflicts remain unresolved; five related price-table links are not attributed to a confirmed package.
 - Preserve source-specific records and historical prices as documented; label historical prices `Historical – Owner Update Required`.
 - Do not infer overnight accommodation assignments or merge package variations without source evidence.
@@ -114,6 +123,7 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Tables in candidate spans: **68/68 exactly once**; semantic package ownership confirmed: **0**.
 - Semantic review statuses: **22 route-term overlaps unconfirmed / 25 ambiguous / 14 title-only / 8 price-context candidates / 2 explicit conflicts / 1 unresolved**.
 - Price-table link statuses: **47 price-section signals / 15 ambiguous / 5 conflict-unresolved / 1 non-currency table**.
+- Package semantic curation: **72 title candidates / 16 title fragments / 48 itinerary links**; **29** distinct source-supported package identities; **31 confirmed / 13 provisional / 4 unresolved** itinerary relationships; **17** remaining ambiguous relationships; **7** repeated exact-title candidate rows across 3 groups; **9** possible variation title candidates and **5** possible variation fragments; **2** explicit title/itinerary conflicts; **0** overnight accommodation assignments.
 
 ## Repository backup status
 
@@ -126,4 +136,4 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 
 ## Next action
 
-Next, wait for approval to review and refine the source-order relationships into semantically confirmed package records. Before claiming authoritative page references, resolve the 736-versus-737 discrepancy with a rendered-page check. Do not begin website integration until the library is fully reconstructed and validated.
+Stop for owner review of the package semantic curation outputs. Do not begin destination, accommodation, pricing, or activity reconstruction until separately approved. Keep the two explicit conflicts, the additional mismatched itinerary passages, and all provisional relationships unresolved unless further source evidence or owner direction resolves them. Do not begin website integration until the library is fully reconstructed and validated.
