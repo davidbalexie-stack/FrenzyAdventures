@@ -2,7 +2,7 @@
 
 ## Status
 
-Workspace preparation, source inventory, raw content extraction, and candidate category indexing are complete. Candidate review, relationship validation, and authoritative page mapping remain pending.
+Workspace preparation, source inventory, raw content extraction, candidate category indexing, and source-order relationship indexing are complete. Semantic relationship validation and authoritative page mapping remain pending.
 
 ## Completed stages
 
@@ -10,13 +10,14 @@ Workspace preparation, source inventory, raw content extraction, and candidate c
 - **Source inventory:** Inspected the DOCX package read-only, recorded its metadata and SHA-256 fingerprint, counted the table elements, and saved an inventory and validation report.
 - **Raw content extraction:** Preserved all 15 DOCX package members byte-for-byte and wrote ordered paragraph/table records. Validation confirmed all 68 tables and all 16,520 paragraph nodes are represented.
 - **Candidate category indexing:** Created source-linked indexes for packages, destinations, accommodation, activities, transport, and coastal content. Validation confirmed all category references resolve to the preserved source records.
+- **Source-order relationship indexing:** Recorded candidate spans, table locations, and itinerary-labeled paragraphs without asserting package ownership or assigning accommodation to specific nights.
 
 ## Pending stages
 
 - Resolve page references using a compatible renderer or another source-supported method.
 - Review the 14,593-character difference between document properties and extracted visible text.
 - Obtain owner approval before reviewing and refining the candidate indexes into curated records.
-- Link package candidates to itineraries, prices, and other source blocks only where supported by source evidence.
+- Review source-order links and confirm package ownership only where the document provides evidence beyond sequence.
 - Organize package, destination, accommodation, activity, transport, and coastal records.
 - Build relationship datasets.
 - Validate the library and publish a validation report.
@@ -43,6 +44,11 @@ Workspace preparation, source inventory, raw content extraction, and candidate c
 - `frenzy_knowledge/reports/category_index_manifest.json` — candidate-index rules and exact counts.
 - `frenzy_knowledge/reports/category_index_report.md` — concise stage report and pending work.
 - `frenzy_knowledge/validation/category_index_validation.md` — category-index validation results.
+- `frenzy_knowledge/relationships/package_source_spans.jsonl` — ordered source spans for all title candidates.
+- `frenzy_knowledge/relationships/price_table_candidate_links.jsonl` — source-order links for all source tables, with adjacent source context.
+- `frenzy_knowledge/relationships/itinerary_candidate_links.jsonl` — links to itinerary-labeled paragraphs within candidate spans.
+- `frenzy_knowledge/reports/source_relationship_report.md` — stage report and relationship limitations.
+- `frenzy_knowledge/validation/source_relationship_validation.md` — source-order link validation results.
 - Created the initial directories listed under [Initial library structure](#initial-library-structure).
 
 ## Initial library structure
@@ -66,6 +72,7 @@ Workspace preparation, source inventory, raw content extraction, and candidate c
 - Git text conversion is disabled for preserved raw OOXML parts so their byte content remains intact in repository checkouts.
 - Cached page-marker hints are not treated as authoritative page references.
 - Category indexes are provisional source-term matches, not owner-approved catalogs; all records remain unverified source statements.
+- Candidate relationships record document order only and remain unconfirmed semantic associations.
 - Preserve source-specific records and historical prices as documented; label historical prices `Historical – Owner Update Required`.
 - Do not infer overnight accommodation assignments or merge package variations without source evidence.
 
@@ -95,6 +102,8 @@ Workspace preparation, source inventory, raw content extraction, and candidate c
 - Price tables / retained source price values: **67 / 665**; dash placeholders: **26 in 9 tables**.
 - Destination/accommodation/activity/transport/coastal mention records: **3,224 / 4,503 / 1,272 / 1,385 / 533**.
 - Mention-type signals: **13,047 general / 1,065 option / 63 unresolved**; independently confirmed facts: **0**.
+- Candidate spans / source-table links / itinerary-labeled links: **59 / 68 / 48**.
+- Tables in candidate spans: **68/68 exactly once**; semantic package ownership confirmed: **0**.
 
 ## Repository backup status
 
@@ -107,4 +116,4 @@ Workspace preparation, source inventory, raw content extraction, and candidate c
 
 ## Next action
 
-Next, wait for approval to review and refine the candidate indexes and establish source-supported relationships among package titles, itineraries, and prices. Before claiming authoritative page references, resolve the 736-versus-737 discrepancy with a rendered-page check. Do not begin website integration until the library is fully reconstructed and validated.
+Next, wait for approval to review and refine the source-order relationships into semantically confirmed package records. Before claiming authoritative page references, resolve the 736-versus-737 discrepancy with a rendered-page check. Do not begin website integration until the library is fully reconstructed and validated.
