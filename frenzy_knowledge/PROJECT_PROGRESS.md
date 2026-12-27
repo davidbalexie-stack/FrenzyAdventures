@@ -2,20 +2,21 @@
 
 ## Status
 
-Workspace preparation, source inventory, and raw content extraction are complete. Content categorization and authoritative page mapping remain pending.
+Workspace preparation, source inventory, raw content extraction, and candidate category indexing are complete. Candidate review, relationship validation, and authoritative page mapping remain pending.
 
 ## Completed stages
 
 - **Workspace preparation:** Confirmed the repository root and source document are accessible, checked for recoverable knowledge files, created the initial library structure, and verified the directories were created.
 - **Source inventory:** Inspected the DOCX package read-only, recorded its metadata and SHA-256 fingerprint, counted the table elements, and saved an inventory and validation report.
 - **Raw content extraction:** Preserved all 15 DOCX package members byte-for-byte and wrote ordered paragraph/table records. Validation confirmed all 68 tables and all 16,520 paragraph nodes are represented.
+- **Candidate category indexing:** Created source-linked indexes for packages, destinations, accommodation, activities, transport, and coastal content. Validation confirmed all category references resolve to the preserved source records.
 
 ## Pending stages
 
 - Resolve page references using a compatible renderer or another source-supported method.
 - Review the 14,593-character difference between document properties and extracted visible text.
-- Obtain owner approval before content categorization.
-- Organize extracted package, destination, accommodation, activity, transport, and coastal records.
+- Obtain owner approval before reviewing and refining the candidate indexes into curated records.
+- Link package candidates to itineraries, prices, and other source blocks only where supported by source evidence.
 - Organize package, destination, accommodation, activity, transport, and coastal records.
 - Build relationship datasets.
 - Validate the library and publish a validation report.
@@ -31,6 +32,17 @@ Workspace preparation, source inventory, and raw content extraction are complete
 - `frenzy_knowledge/extracted_data/source_blocks.jsonl` — ordered paragraphs, tables, rows, cells, and cached layout-marker hints.
 - `frenzy_knowledge/extracted_data/extraction_manifest.json` — extraction counts, source fingerprint, and limitations.
 - `frenzy_knowledge/validation/content_extraction_validation.md` — extraction validation results and unresolved discrepancies.
+- `frenzy_knowledge/packages/package_candidates.jsonl` — separate source title candidates; no package variants merged.
+- `frenzy_knowledge/packages/package_source_mentions.jsonl` — package-related source mentions.
+- `frenzy_knowledge/packages/price_tables.jsonl` — preserved currency tables with historical labels and unresolved placeholders.
+- `frenzy_knowledge/destinations/destination_mentions.jsonl` — source-linked destination mentions.
+- `frenzy_knowledge/accommodation/accommodation_mentions.jsonl` — accommodation mentions without overnight assignments.
+- `frenzy_knowledge/activities/activity_mentions.jsonl` — source-linked activity mentions.
+- `frenzy_knowledge/transport/transport_mentions.jsonl` — source-linked transport mentions.
+- `frenzy_knowledge/coastal/coastal_mentions.jsonl` — source-linked coastal mentions.
+- `frenzy_knowledge/reports/category_index_manifest.json` — candidate-index rules and exact counts.
+- `frenzy_knowledge/reports/category_index_report.md` — concise stage report and pending work.
+- `frenzy_knowledge/validation/category_index_validation.md` — category-index validation results.
 - Created the initial directories listed under [Initial library structure](#initial-library-structure).
 
 ## Initial library structure
@@ -53,6 +65,7 @@ Workspace preparation, source inventory, and raw content extraction are complete
 - The raw source XML is the fidelity-preserving record; JSONL text and layout hints are supplemental representations.
 - Git text conversion is disabled for preserved raw OOXML parts so their byte content remains intact in repository checkouts.
 - Cached page-marker hints are not treated as authoritative page references.
+- Category indexes are provisional source-term matches, not owner-approved catalogs; all records remain unverified source statements.
 - Preserve source-specific records and historical prices as documented; label historical prices `Historical – Owner Update Required`.
 - Do not infer overnight accommodation assignments or merge package variations without source evidence.
 
@@ -78,6 +91,10 @@ Workspace preparation, source inventory, and raw content extraction are complete
 - Extracted-data output files: **17**; validation reports: **2**; progress files: **1**.
 - Extracted visible text characters: **1,107,730**; difference from document property: **14,593**.
 - Table-element count validated: **Yes**; rendered page count independently validated: **No**.
+- Package title candidates / package-related mentions: **59 / 3,258**.
+- Price tables / retained source price values: **67 / 665**; dash placeholders: **26 in 9 tables**.
+- Destination/accommodation/activity/transport/coastal mention records: **3,224 / 4,503 / 1,272 / 1,385 / 533**.
+- Mention-type signals: **13,047 general / 1,065 option / 63 unresolved**; independently confirmed facts: **0**.
 
 ## Repository backup status
 
@@ -90,4 +107,4 @@ Workspace preparation, source inventory, and raw content extraction are complete
 
 ## Next action
 
-Next, obtain approval to categorize the extracted content and build package/destination/accommodation/activity/transport/coastal records. Before claiming authoritative page references, resolve the 736-versus-737 discrepancy with a rendered-page check. Do not begin website integration until the library is fully reconstructed and validated.
+Next, wait for approval to review and refine the candidate indexes and establish source-supported relationships among package titles, itineraries, and prices. Before claiming authoritative page references, resolve the 736-versus-737 discrepancy with a rendered-page check. Do not begin website integration until the library is fully reconstructed and validated.

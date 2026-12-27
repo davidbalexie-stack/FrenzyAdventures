@@ -1,0 +1,51 @@
+{
+  "status": "candidate_indexes_not_owner_validated",
+  "source_records_file": "../extracted_data/source_blocks.jsonl",
+  "classification_method": "Literal source-text keyword matching plus title-shape heuristics. Category indexes may overlap; source record IDs and text are preserved. No package variants were merged.",
+  "counts": {
+    "packages/package_candidates.jsonl": 59,
+    "packages/package_source_mentions.jsonl": 3258,
+    "packages/price_tables.jsonl": 67,
+    "destinations/destination_mentions.jsonl": 3224,
+    "accommodation/accommodation_mentions.jsonl": 4503,
+    "activities/activity_mentions.jsonl": 1272,
+    "transport/transport_mentions.jsonl": 1385,
+    "coastal/coastal_mentions.jsonl": 533
+  },
+  "category_record_types": {
+    "packages/package_source_mentions.jsonl": {
+      "paragraph": 3212,
+      "table": 46
+    },
+    "packages/price_tables.jsonl": {
+      "price_table": 67
+    },
+    "destinations/destination_mentions.jsonl": {
+      "paragraph": 3224
+    },
+    "accommodation/accommodation_mentions.jsonl": {
+      "paragraph": 4463,
+      "table": 40
+    },
+    "activities/activity_mentions.jsonl": {
+      "paragraph": 1272
+    },
+    "transport/transport_mentions.jsonl": {
+      "paragraph": 1385
+    },
+    "coastal/coastal_mentions.jsonl": {
+      "paragraph": 533
+    }
+  },
+  "source_mention_types": {
+    "general_mention": 13047,
+    "source_stated_option": 1065,
+    "unresolved_in_source": 63
+  },
+  "price_table_count": 67,
+  "price_values_count": 665,
+  "unresolved_price_cell_count": 26,
+  "tables_with_unresolved_price_cells": 9,
+  "independently_confirmed_facts": 0,
+  "verification_note": "All extracted claims remain source-only and not independently confirmed. Option/general/unresolved tags are preliminary text-signal classifications."
+}
