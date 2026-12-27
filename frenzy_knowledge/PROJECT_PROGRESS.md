@@ -165,6 +165,7 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Preparation commit: `35e4d58`; source-inventory commit: `3772674`.
 - Raw extraction commit: `b66d7d9`; raw OOXML line-ending preservation commit: `631cba6`.
 - The initial command-line push failed authentication; GitKraken push then succeeded. `main` is synchronized with the confirmed `origin` remote.
+- Destination and accommodation reconstruction commit: `df642c7`; GitKraken push succeeded. `main` matched `origin/main` and the worktree was clean after the push.
 
 ## Next action
 
