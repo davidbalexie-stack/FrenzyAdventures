@@ -2,7 +2,7 @@
 
 ## Status
 
-Workspace preparation, source inventory, raw content extraction, candidate category indexing, source-order relationship indexing, package semantic review, and package semantic curation are complete. Owner resolution of conflicts, final catalog curation, and authoritative page mapping remain pending.
+Workspace preparation, source inventory, raw content extraction, candidate category indexing, source-order relationship indexing, package semantic review, package semantic curation, and package catalogue reconstruction are complete. Owner review, resolution of conflicts, other category catalogues, and authoritative page mapping remain pending.
 
 ## Completed stages
 
@@ -13,6 +13,7 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - **Source-order relationship indexing:** Recorded candidate spans, table locations, and itinerary-labeled paragraphs without asserting package ownership or assigning accommodation to specific nights.
 - **Package semantic review:** Added previously missed title candidates, preserved title fragments, checked route/duration text, and flagged conflicting cases without merging or correcting source records.
 - **Package semantic curation:** Created source-linked identity, title-fragment, and itinerary-ownership registers for all 72 title candidates, 16 fragments, and 48 itinerary-labeled paragraphs. Established 29 distinct source-supported identities; classified 31 relationships as confirmed from source evidence, 13 as provisional, and 4 as unresolved. Preserved all duplicate-title candidates, variations, and conflicts without merging or forcing ownership.
+- **Package catalogue reconstruction:** Reconstructed source-linked package records for all 29 identities, including itinerary passages, historical pricing evidence, inclusion/exclusion evidence, and completeness statuses. All 29 confirmed package itineraries have title-stated day-number coverage; 26 core package records are complete and 3 remain incomplete because at least one explicit inclusion/exclusion list is missing. Preserved 31 confirmed, 13 provisional, and 4 unresolved source itinerary relationships without promoting provisional passages.
 
 ## Pending stages
 
@@ -20,9 +21,9 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Review the 14,593-character difference between document properties and extracted visible text.
 - Obtain owner review/confirmation before resolving the two explicit title/itinerary conflicts or finalizing canonical package records.
 - Confirm package ownership only where source evidence establishes the relationship; keep other links unresolved.
-- Organize package, destination, accommodation, activity, transport, and coastal records.
-- Build relationship datasets.
-- Validate the library and publish a validation report.
+- Obtain owner review of the reconstructed package catalogue, including 29 historical price updates and 17 provisional/unresolved itinerary relationships.
+- Reconstruct destination, accommodation, activity, transport, and coastal catalogues in separately approved stages.
+- Build remaining relationship datasets and validate the full library.
 - Website integration remains out of scope until reconstruction and validation are complete.
 
 ## Files created or updated
@@ -62,6 +63,13 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - `frenzy_knowledge/PACKAGE_SEMANTIC_DECISIONS.md` — decision rules, identity/variation decisions, and individual conflict dispositions.
 - `frenzy_knowledge/PACKAGE_SEMANTIC_CURATION_REPORT.md` — stage findings and exact counts.
 - `frenzy_knowledge/PACKAGE_SEMANTIC_CURATION_VALIDATION.md` — persisted-file and source-reference validation.
+- `frenzy_knowledge/packages/PACKAGE_MASTER_CATALOGUE.json` — structured source-linked records for 29 package identities.
+- `frenzy_knowledge/packages/PACKAGE_ITINERARIES.json` — 29 confirmed identity itineraries and all 48 original relationship classifications.
+- `frenzy_knowledge/packages/PACKAGE_PRICING_REGISTER.csv` — exact historical paragraph and table pricing evidence.
+- `frenzy_knowledge/packages/PACKAGE_INCLUSIONS_EXCLUSIONS.csv` — explicit list items, optional extras, general claims, and missing-section statuses.
+- `frenzy_knowledge/packages/PACKAGE_COMPLETENESS_REGISTER.csv` — per-package completeness and missing-field statuses.
+- `frenzy_knowledge/packages/PACKAGE_RECONSTRUCTION_REPORT.md` — package reconstruction summary and decisions.
+- `frenzy_knowledge/packages/PACKAGE_RECONSTRUCTION_VALIDATION.md` — saved-file, source-reference, and count validation.
 - Created the initial directories listed under [Initial library structure](#initial-library-structure).
 
 ## Initial library structure
@@ -87,8 +95,13 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Category indexes are provisional source-term matches, not owner-approved catalogs; all records remain unverified source statements.
 - Candidate relationships record document order only and remain unconfirmed semantic associations.
 - In the package curation registers, `confirmed_source_relationship` means supported by source text only; it is not owner confirmation or a claim of current availability.
+- Package catalogue day-by-day records use only the 29 confirmed identity relationships. Provisional and unresolved passages remain separate; repeated multi-day-label text after a completed schedule is retained as unassigned source text.
+- All 1,141 package pricing register rows retain the exact historical label `Historical – Owner Update Required`; paragraph and currency-table evidence are separate, and table associations remain provisional or ambiguous.
+- Package core completeness means all title-stated itinerary days are present and both explicit inclusion and exclusion lists have source evidence. It does not imply owner approval or current availability.
 - Repeated exact-title headings and possible route/mode/duration variations remain separate records; matching titles alone do not prove duplicate package identity.
 - Two explicit source conflicts remain unresolved; five related price-table links are not attributed to a confirmed package.
+- Package catalogue owner decisions remain: 29 historical price updates and 17 provisional/unresolved itinerary relationships. The 22 package-linked currency-table associations remain provisional (16) or ambiguous (6).
+- `PKG-011`, `PKG-028`, and `PKG-029` lack at least one explicit inclusion/exclusion list. General source claims are retained separately and are not promoted to package-specific checklist facts.
 - Preserve source-specific records and historical prices as documented; label historical prices `Historical – Owner Update Required`.
 - Do not infer overnight accommodation assignments or merge package variations without source evidence.
 
@@ -124,6 +137,7 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Semantic review statuses: **22 route-term overlaps unconfirmed / 25 ambiguous / 14 title-only / 8 price-context candidates / 2 explicit conflicts / 1 unresolved**.
 - Price-table link statuses: **47 price-section signals / 15 ambiguous / 5 conflict-unresolved / 1 non-currency table**.
 - Package semantic curation: **72 title candidates / 16 title fragments / 48 itinerary links**; **29** distinct source-supported package identities; **31 confirmed / 13 provisional / 4 unresolved** itinerary relationships; **17** remaining ambiguous relationships; **7** repeated exact-title candidate rows across 3 groups; **9** possible variation title candidates and **5** possible variation fragments; **2** explicit title/itinerary conflicts; **0** overnight accommodation assignments.
+- Package catalogue reconstruction: **29** identities represented; **26 complete / 3 incomplete** core records; **29** confirmed package itineraries with day-number coverage (**29 complete / 0 incomplete**); **31 confirmed / 13 provisional / 4 unresolved** source relationship rows; **29** packages with historical numeric pricing; **1,141** pricing records (**1,119 paragraph records / 22 raw currency tables**); **8** packages with candidate price tables (**16 provisional / 6 ambiguous table associations**); **462** inclusion/exclusion evidence rows; **26** packages with explicit inclusion and exclusion list items; **46** owner decision items (**29 price updates + 17 nonconfirmed itinerary links**); **0** night-specific accommodation assignments.
 
 ## Repository backup status
 
@@ -136,4 +150,4 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 
 ## Next action
 
-Stop for owner review of the package semantic curation outputs. Do not begin destination, accommodation, pricing, or activity reconstruction until separately approved. Keep the two explicit conflicts, the additional mismatched itinerary passages, and all provisional relationships unresolved unless further source evidence or owner direction resolves them. Do not begin website integration until the library is fully reconstructed and validated.
+Stop for owner review of the reconstructed package catalogue. Do not begin destination, accommodation, activity, transport, coastal, or website integration work until separately approved. Keep the two explicit conflicts, the additional mismatched itinerary passages, and all provisional relationships unresolved unless further source evidence or owner direction resolves them.
