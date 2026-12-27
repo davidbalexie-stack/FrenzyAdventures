@@ -2,16 +2,16 @@
 
 ## Status
 
-Workspace preparation is complete. Content extraction has not started and is awaiting owner approval.
+Workspace preparation and source inventory are complete. Full content extraction has not started and is awaiting owner approval.
 
 ## Completed stages
 
 - **Workspace preparation:** Confirmed the repository root and source document are accessible, checked for recoverable knowledge files, created the initial library structure, and verified the directories were created.
+- **Source inventory:** Inspected the DOCX package read-only, recorded its metadata and SHA-256 fingerprint, counted the table elements, and saved an inventory and validation report.
 
 ## Pending stages
 
-- Owner approval to begin source inventory and systematic extraction.
-- Inventory the original document and validate its page and table counts.
+- Owner approval to begin full content extraction.
 - Extract and preserve source content and references.
 - Organize package, destination, accommodation, activity, transport, and coastal records.
 - Build relationship datasets.
@@ -21,6 +21,8 @@ Workspace preparation is complete. Content extraction has not started and is awa
 ## Files created or updated
 
 - `frenzy_knowledge/PROJECT_PROGRESS.md` — project status and handoff.
+- `frenzy_knowledge/source_inventory/document_inventory.json` — source metadata, package counts, and fingerprint.
+- `frenzy_knowledge/validation/source_inventory_validation.md` — inventory validation results and caveats.
 - Created the initial directories listed under [Initial library structure](#initial-library-structure).
 
 ## Initial library structure
@@ -46,17 +48,22 @@ Workspace preparation is complete. Content extraction has not started and is awa
 
 ## Unresolved issues
 
-- The supplied source attachment's parsed pagination is labeled `1 / 737`, while the project instruction states 736 pages. The actual document's page count has not yet been validated.
-- The project instruction states there are 68 original tables; the table count has not yet been validated.
+- The source document properties report 736 pages, but the supplied parsed attachment's pagination is labeled `1 / 737`. The discrepancy remains unresolved pending rendered-page validation.
+- The DOCX XML contains 68 table elements, matching the project instruction. Preservation of all table contents and structures remains to be validated during extraction.
 - No prior knowledge-library files were found in the repository during the initial search. This does not establish whether copies exist outside the repository.
 
 ## Preparation validation counts
 
 - Source document found and opened read-only: **1** (`KENYA TOURS AND SAFARIS.docx`, 831,288 bytes).
+- DOCX archive integrity errors: **0**.
+- Page count in document properties: **736** (render-based validation pending).
+- Table elements in `word/document.xml`: **68**.
+- Paragraph nodes in `word/document.xml` (including table content): **16,520**.
+- Rendered-page-break markers / explicit page breaks: **704 / 0**.
 - Initial knowledge-library subdirectories created: **11**.
-- Progress files created: **1**.
+- Inventory/validation files created: **2**; progress files: **1**.
 - Extracted records: **0** (extraction not started).
-- Page count and original table count validated: **No**.
+- Original table-element count validated: **Yes**; rendered page count independently validated: **No**.
 
 ## Repository backup status
 
@@ -67,4 +74,4 @@ Workspace preparation is complete. Content extraction has not started and is awa
 
 ## Next action
 
-Wait for owner approval to begin source inventory and extraction. At that stage, record and resolve the actual page/table counts before processing the document.
+Wait for owner approval to begin full content extraction. Preserve source-specific page references and table structures; investigate the 736-versus-737 pagination discrepancy and verify all 68 tables during extraction.

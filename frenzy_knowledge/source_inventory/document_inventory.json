@@ -1,0 +1,35 @@
+{
+  "source_file": "KENYA TOURS AND SAFARIS.docx",
+  "source_path": "C:\\Users\\ADMIN\\Downloads\\KENYA TOURS AND SAFARIS.docx",
+  "size_bytes": 831288,
+  "sha256": "26455449F510AD608AA3D720E57E2ABBABA7904DD4B98C20702E4EAB431DB97B",
+  "read_only_inspection": true,
+  "docx_archive_integrity": "passed",
+  "document_properties": {
+    "pages": 736,
+    "words": 167845,
+    "characters": 956722,
+    "characters_with_spaces": 1122323,
+    "paragraphs": 2244,
+    "lines": 7972,
+    "application": "Microsoft Office Word",
+    "application_version": "16.0000"
+  },
+  "word_document_xml_counts": {
+    "tables": 68,
+    "paragraph_nodes_including_table_content": 16520,
+    "rendered_page_break_markers": 704,
+    "explicit_page_breaks": 0,
+    "section_properties": 1
+  },
+  "source_parts": {
+    "header_parts": 0,
+    "footer_parts": 0
+  },
+  "notes": [
+    "The 736-page value is the page count stored in the document's extended properties; it has not been independently checked by rendering the document.",
+    "The XML contains 68 table elements.",
+    "The supplied parsed attachment labels its pagination as 1 / 737; investigate this discrepancy during rendered-page validation.",
+    "Rendered page-break markers are stored layout hints and are not treated as a definitive page count."
+  ]
+}
