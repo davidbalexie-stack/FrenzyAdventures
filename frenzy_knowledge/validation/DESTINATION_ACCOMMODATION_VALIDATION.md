@@ -12,7 +12,7 @@
 - Duplicate accommodation IDs: **0**; duplicate normalized primary names: **0**; source name variants retained within candidates: **20**.
 - Named property candidates with source location evidence: **133**; unresolved locations: **122**.
 - Destination/package relationships: **192** across **29/29** packages; unlinked packages: **0** (none); duplicate package/entity pairs: **0**.
-- Destination relationship classifications: **{'explicit_itinerary_destination': 103, 'named_destination_option': 6, 'general_geographic_association': 48, 'unresolved': 8, 'mentioned_but_unconfirmed': 27}**.
+- Destination relationship classifications after the cross-catalogue audit correction: **{'explicit_itinerary_destination': 103, 'named_destination_option': 4, 'general_geographic_association': 50, 'unresolved': 8, 'mentioned_but_unconfirmed': 27}**.
 - Accommodation/package relationships: **907** across **29/29** packages; packages without any cited accommodation mention: **0** (none); duplicate package/entity pairs: **0**.
 - Accommodation relationship classifications: **{'mentioned_but_unconfirmed': 835, 'category_or_general_accommodation_option': 66, 'named_accommodation_option': 6}**.
 - Packages with an accommodation mention in a confirmed itinerary passage: **28/29**; packages without one: **1**.
@@ -32,6 +32,10 @@
 - `PKG-011`, `PKG-028`, and `PKG-029` were not completed by inference. The established package catalogue and its **46 owner decisions** (29 historical price updates and 17 provisional/unresolved itinerary relationships) were not edited.
 - The two explicit itinerary conflicts and two additional mismatches remain untouched in the existing itinerary ownership register.
 - All cached page hints remain unverified.
+
+## Cross-catalogue audit correction
+
+Two `PKG-026` destination relationship rows (`DEST-009` and `DEST-013`) had a selected `named_destination_option` classification but zero supporting references. The related evidence in source paragraph `paragraph-10964` explicitly supports only `general_geographic_association` (Mombasa and Nairobi occur in the Mombasa-Nairobi highway description). The two classifications and supporting citation fields were corrected from that existing evidence. No relationship was removed and no IDs changed.
 
 ## Saved deliverables
 

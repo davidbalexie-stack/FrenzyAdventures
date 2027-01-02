@@ -2,7 +2,7 @@
 
 ## Status
 
-Workspace preparation, source inventory, raw content extraction, candidate category indexing, source-order relationship indexing, package semantic review, package semantic curation, package catalogue reconstruction, destination and accommodation reconstruction, and activity, transport, and coastal reconstruction are complete. Owner review, resolution of conflicts, cross-catalogue validation, and authoritative page mapping remain pending.
+Workspace preparation, source inventory, raw content extraction, candidate category indexing, source-order relationship indexing, package semantic review, package semantic curation, package catalogue reconstruction, destination and accommodation reconstruction, activity, transport, and coastal reconstruction, and the comprehensive cross-catalogue audit are complete. Owner review, resolution of conflicts, and authoritative page mapping remain pending.
 
 ## Completed stages
 
@@ -16,6 +16,7 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - **Package catalogue reconstruction:** Reconstructed source-linked package records for all 29 identities, including itinerary passages, historical pricing evidence, inclusion/exclusion evidence, and completeness statuses. All 29 confirmed package itineraries have title-stated day-number coverage; 26 core package records are complete and 3 remain incomplete because at least one explicit inclusion/exclusion list is missing. Preserved 31 confirmed, 13 provisional, and 4 unresolved source itinerary relationships without promoting provisional passages.
 - **Destination and accommodation reconstruction:** Created source-linked catalogues for 132 destinations and 255 named accommodation candidates plus 8 general/category records; linked both registers to the 29 established package identities with explicit relationship classifications. Validated all saved citations and relationship-supporting evidence against the preserved extraction. No accommodation was assigned to a specific night.
 - **Activity, transport, and coastal reconstruction:** Consolidated 26 activity records, 1,071 transport/logistics records, and 34 coastal destination records. Created 109 activity/package relationships, 344 activity/destination relationships, 480 transport/package relationships, 1,156 transport/destination relationships, and 40 coastal/package relationships. Retained 35 inclusion-heading activity links with unconfirmed package ownership and marked zero package inclusions as owner-confirmed. Reused the established package, destination, accommodation, activity, and transport IDs; independently checked saved source citations. No website files were changed.
+- **Comprehensive cross-catalogue audit:** Audited 23,290 catalogue/source-index rows across all completed catalogues. Found zero invalid entity IDs, duplicate primary IDs/names, broken source references, duplicate relationship pairs, relationship-support mismatches, or package-array/register mismatches. Documented the transport record grain, unresolved package/activity/transport/coastal evidence, and exact counts in saved audit reports and registers. Corrected two `PKG-026` destination classifications using existing paragraph `paragraph-10964`; no records or IDs were removed.
 
 ## Pending stages
 
@@ -26,7 +27,7 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Obtain owner review of the reconstructed package catalogue, including 29 historical price updates and 17 provisional/unresolved itinerary relationships.
 - Obtain owner review of the destination and accommodation catalogues, especially unresolved locations and low-confidence source-span mentions.
 - Obtain owner review for activity, transport, and coastal evidence, including the 35 inclusion-heading activity links whose package ownership is unconfirmed.
-- Complete a cross-catalogue validation pass after owner review, without promoting provisional, general, or unconfirmed mentions.
+- Review the completed cross-catalogue audit; resolve remaining ambiguities only with direct source evidence or owner approval, without promoting provisional, general, or unconfirmed mentions.
 - Website integration remains out of scope until reconstruction and validation are complete.
 
 ## Files created or updated
@@ -89,6 +90,10 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - `frenzy_knowledge/relationships/COASTAL_PACKAGE_RELATIONSHIPS.csv` — 40 coastal/package relationships with source support and confidence/status.
 - `frenzy_knowledge/reports/ACTIVITY_TRANSPORT_COASTAL_REPORT.md` — stage findings, counts, and remaining evidence limits.
 - `frenzy_knowledge/validation/ACTIVITY_TRANSPORT_COASTAL_VALIDATION.md` — saved-file, ID, relationship, and source-citation validation.
+- `frenzy_knowledge/relationships/CROSS_CATALOGUE_ISSUES_REGISTER.csv` — 307-row ledger of completed corrections and open cross-catalogue review items.
+- `frenzy_knowledge/validation/CATALOGUE_ID_AND_REFERENCE_AUDIT.csv` — 23,290 row-level ID, source-reference, relationship, and classification checks.
+- `frenzy_knowledge/validation/CROSS_CATALOGUE_VALIDATION.md` — exact catalogue/relationship counts, validation results, transport record-grain findings, and unresolved items.
+- `frenzy_knowledge/reports/CROSS_CATALOGUE_AUDIT_REPORT.md` — comprehensive audit report and recommended next actions.
 - Created the initial directories listed under [Initial library structure](#initial-library-structure).
 
 ## Initial library structure
@@ -118,12 +123,12 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - All 1,141 package pricing register rows retain the exact historical label `Historical – Owner Update Required`; paragraph and currency-table evidence are separate, and table associations remain provisional or ambiguous.
 - Package core completeness means all title-stated itinerary days are present and both explicit inclusion and exclusion lists have source evidence. It does not imply owner approval or current availability.
 - Repeated exact-title headings and possible route/mode/duration variations remain separate records; matching titles alone do not prove duplicate package identity.
-- Two explicit source conflicts remain unresolved; five related price-table links are not attributed to a confirmed package.
+- Two explicit source conflicts, nine possible package-variation title candidates, and five possible route/duration variation fragments remain unresolved. The 22 source currency-table/package links remain separate candidate attributions (16 provisional and 6 ambiguous); none is owner-confirmed.
 - Package catalogue owner decisions remain: 29 historical price updates and 17 provisional/unresolved itinerary relationships. The 22 package-linked currency-table associations remain provisional (16) or ambiguous (6).
 - `PKG-011`, `PKG-028`, and `PKG-029` lack at least one explicit inclusion/exclusion list. General source claims are retained separately and are not promoted to package-specific checklist facts.
 - Destination and accommodation counts describe source-derived records, not owner approval or independently checked current travel facts. The 132 destinations have 97 source location excerpts and 35 with location unstated in the reviewed source evidence; primary destination names and IDs have zero exact normalized duplicates.
 - Accommodation has 255 named candidates (6 named in property headings, 125 source options, and 17 unverified mentions) plus 8 general/category records. 133 candidates have source co-mention location evidence and 122 have unresolved locations; primary names and IDs have zero exact normalized duplicates.
-- Destination relationships: 192 across 29/29 packages (103 explicit itinerary destination, 6 named destination option, 48 general geographic association, 8 unresolved, 27 mentioned but unconfirmed). Candidate-span-only relations remain not owner-confirmed.
+- Destination relationships: 192 across 29/29 packages (103 explicit itinerary destination, 4 named destination option, 50 general geographic association, 8 unresolved, 27 mentioned but unconfirmed after the cross-catalogue audit correction). Candidate-span-only relations remain not owner-confirmed.
 - Accommodation relationship mentions: 907 across 29/29 packages (835 mentioned but unconfirmed, 66 category/general options, 6 named accommodation options, 0 explicitly assigned properties, 0 unresolved classifications). Confirmed itinerary passages mention accommodation for 28 packages; 23 have a source-supported property option/category mention. No room/night assignment was made.
 - Package source spans alone do not establish accommodation ownership. Higher-confidence property/category relationships require supporting citations within a confirmed identity itinerary; alternatives remain options, not selected stays.
 - The destination/accommodation stage left all 46 package owner decisions unchanged (29 historical pricing updates and 17 provisional/unresolved itinerary relationships), including the missing package details for `PKG-011`, `PKG-028`, and `PKG-029`.
@@ -132,6 +137,10 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 - Transport records consolidate 302 repeated source passages. Relationship counts are 480 transport/package rows (194 explicitly specified, 285 unconfirmed, 1 optional) and 1,156 transport/destination rows (532 explicitly specified, 593 general, 31 optional). Transport modes stated in source: air, ferry, rail, road, and watercraft; vehicle types are limited to the exact source-named types in the transport catalogue.
 - The coastal catalogue contains 34 reused destination IDs and 40 coastal/package relationships across 11 packages (9 explicitly specified, 13 general, 17 unconfirmed, 1 optional). Two destination records carry beach-to-beach package references. Lamu has destination-catalogue citations but no coastal-context paragraph excerpt; no beach-specific content is inferred for it.
 - The activity/transport/coastal validation found 0 duplicate catalogue IDs, 0 invalid or mismatched citations, and 0 relationship-key/selected-classification support errors. The pre-existing 46 package owner decisions remain unchanged.
+- The cross-catalogue audit found two `PKG-026` destination links with no selected-class support. Both were corrected using the retained source citation (`paragraph-10964`) to `general_geographic_association`; no records or IDs were removed or changed.
+- The cross-catalogue audit contains 23,290 row-level checks and 307 issue-register rows (2 source-supported corrections; remaining rows are review recommendations, owner decisions, or evidence gaps). It found zero invalid IDs, duplicate IDs/names, invalid source references, relationship support mismatches, duplicate relationship pairs, or embedded-array/register mismatches.
+- The 1,071 transport records are unique normalized source-passage clusters, not resolved transport entities or arrangements. They retain 1,373 distinct source paragraph references; 302 repeat mentions were collapsed across 110 clusters. A unique arrangement count is not derivable. Thirty-one transport/package links have low structured detail, and at least two parsed endpoint pairs are demonstrably inaccurate; transport records were not modified.
+- All 46 existing package owner decisions remain intact (29 historical price updates and 17 provisional/unresolved itinerary relationships). The 35 activity inclusion-heading ownership links, two explicit itinerary conflicts, two additional mismatches, 3 incomplete packages, 35 destination location gaps, 122 accommodation location gaps, and 3 coastal content gaps remain unresolved.
 - Preserve source-specific records and historical prices as documented; label historical prices `Historical – Owner Update Required`.
 - Do not infer overnight accommodation assignments or merge package variations without source evidence.
 
@@ -187,4 +196,4 @@ Workspace preparation, source inventory, raw content extraction, candidate categ
 
 ## Next action
 
-Stop for owner review of the reconstructed package, destination, accommodation, activity, transport, and coastal catalogues and the remaining package decisions. Do not begin website integration. Keep the two explicit package conflicts, additional mismatched itinerary passages, provisional relationships, unconfirmed inclusion-heading ownership, and unresolved locations unaltered unless further source evidence or owner direction resolves them.
+Stop for owner review of the completed cross-catalogue audit and reconstructed catalogues. Resolve the 46 package decisions, 22 provisional/ambiguous price-table associations, unresolved title/itinerary and activity-ownership links, transport endpoint/detail candidates, and location gaps only with owner direction or direct source evidence. Do not begin website integration or change unresolved evidence by assumption.
